@@ -66,3 +66,14 @@ def test_logo_shows_the_wordmark_and_is_not_cropped(prefix: str, scale: int) -> 
     with Image.open(BRAND / f"{prefix}logo{suffix}.png").convert("RGBA") as logo:
         right_half = logo.crop((logo.width // 2, 0, logo.width, logo.height))
         assert right_half.getchannel("A").getbbox() is not None
+
+
+def test_social_preview_matches_what_github_accepts() -> None:
+    """GitHub link previews are 1280x640 and the upload is limited to 1 MB."""
+    source = REPO_ROOT / "docs" / "brand" / "social-preview.svg"
+    export = REPO_ROOT / "docs" / "brand" / "social-preview.png"
+
+    assert source.is_file()
+    assert export.stat().st_size < 1_000_000
+    with Image.open(export) as preview:
+        assert preview.size == (1280, 640)

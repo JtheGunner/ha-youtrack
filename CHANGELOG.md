@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A link preview image with the project logo for sharing the GitHub repository.
+
 ## [1.1.10] - 2026-11-27
 
 ### Added
