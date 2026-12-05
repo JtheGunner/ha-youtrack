@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Export the brand PNGs in custom_components/youtrack/brand from the SVG sources in docs/brand.
+# Export the brand PNGs in custom_components/youtrack/brand and the social preview
+# docs/brand/social-preview.png from the SVG sources in docs/brand.
 # Needs Google Chrome (headless); override its location with CHROME=/path/to/chrome.
 set -euo pipefail
 
@@ -17,11 +18,12 @@ fi
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
-# render <svg name> <output name> <width> <height>
+# render <svg name> <output name> <width> <height> [target dir]
 # Headless Chrome enforces a minimum window width, so the SVG is placed at its exact size
 # in the top-left corner of a page and the screenshot is cut to that size.
 render() {
   local page="$WORK_DIR/$2.html"
+  local target_dir="${5:-$TARGET_DIR}"
   cat > "$page" <<HTML
 <!doctype html>
 <html style="margin:0;background:transparent"><body style="margin:0;background:transparent">
@@ -31,9 +33,9 @@ HTML
   "$CHROME" --headless --disable-gpu --hide-scrollbars \
     --default-background-color=00000000 \
     --window-size="$3,$4" \
-    --screenshot="$TARGET_DIR/$2.png" \
+    --screenshot="$target_dir/$2.png" \
     "file://$page" > /dev/null 2>&1
-  echo "wrote $TARGET_DIR/$2.png (${3}x${4})"
+  echo "wrote $target_dir/$2.png (${3}x${4})"
 }
 
 for prefix in "" "dark_"; do
@@ -42,3 +44,5 @@ for prefix in "" "dark_"; do
   render "${prefix}logo" "${prefix}logo" 392 128
   render "${prefix}logo" "${prefix}logo@2x" 784 256
 done
+
+render social-preview social-preview 1280 640 "$SOURCE_DIR"
