@@ -2,6 +2,7 @@
 
 import re
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 from PIL import Image
@@ -77,3 +78,20 @@ def test_social_preview_matches_what_github_accepts() -> None:
     assert export.stat().st_size < 1_000_000
     with Image.open(export) as preview:
         assert preview.size == (1280, 640)
+
+
+def test_social_preview_shows_the_product_name_from_the_readme() -> None:
+    """The preview is read by people new to the project, so it uses the product name."""
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    title = re.search(r"^# (.+)$", readme, re.MULTILINE)
+    source = REPO_ROOT / "docs" / "brand" / "social-preview.svg"
+    texts = [
+        element.text or ""
+        for element in ElementTree.parse(source).iter("{http://www.w3.org/2000/svg}text")
+    ]
+
+    assert title is not None
+    assert title.group(1) in " ".join(texts)
+    assert "Projects, issues and knowledge base for your dashboards and automations." in " ".join(
+        texts
+    )

@@ -35,10 +35,13 @@
     </g>
   </g>
   <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
-    <text x="560" y="304" fill="#f8fafc" font-weight="700" font-size="100" textLength="560" lengthAdjust="spacingAndGlyphs">ha-youtrack</text>
+    <g fill="#f8fafc" font-weight="700" font-size="76">
+      <text x="560" y="257">YouTrack for</text>
+      <text x="560" y="341">Home Assistant</text>
+    </g>
     <g fill="#94a3b8" font-size="30">
-      <text x="562" y="374">Bring your YouTrack projects, issues and</text>
-      <text x="562" y="416">knowledge base into Home Assistant.</text>
+      <text x="562" y="408">Projects, issues and knowledge base</text>
+      <text x="562" y="450">for your dashboards and automations.</text>
     </g>
   </g>
 </svg>
