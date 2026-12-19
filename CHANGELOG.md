@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Every release now carries a `youtrack.zip` asset, so HACS installs from the release and shows a download count.
 - A link preview image with the project logo for sharing the GitHub repository.
 
 ## [1.1.10] - 2026-11-27
